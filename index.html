@@ -3,6 +3,11 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; frame-src https://www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'; connect-src 'none'"
+    />
     <title>Pai Fora da Caixa - Paternidade, memórias e conversas reais</title>
     <meta
       name="description"
@@ -52,7 +57,7 @@
               <img class="icon" src="assets/icons/book-open.svg" alt="" aria-hidden="true" />
               Ler conversas
             </a>
-            <a class="button secondary" href="https://www.youtube.com/@oficialpaiforadacaixa" target="_blank" rel="noreferrer">
+            <a class="button secondary" href="https://www.youtube.com/@oficialpaiforadacaixa" target="_blank" rel="noopener noreferrer">
               <img class="icon" src="assets/icons/play-circle.svg" alt="" aria-hidden="true" />
               Ver o canal
             </a>
@@ -215,7 +220,7 @@
 
           <form class="idea-form" data-idea-form>
             <label for="topic">Tema para uma conversa futura</label>
-            <textarea id="topic" name="topic" rows="5" placeholder="Ex.: Como pedir desculpas para um filho sem perder autoridade"></textarea>
+            <textarea id="topic" name="topic" rows="5" maxlength="500" placeholder="Ex.: Como pedir desculpas para um filho sem perder autoridade"></textarea>
             <div class="form-row">
               <button class="button primary" type="submit">
                 <img class="icon" src="assets/icons/send.svg" alt="" aria-hidden="true" />
@@ -243,7 +248,7 @@
           <form class="newsletter-form" data-newsletter-form>
             <label for="email">Receber novas conversas</label>
             <div class="newsletter-row">
-              <input id="email" name="email" type="email" placeholder="seu@email.com" required />
+              <input id="email" name="email" type="email" maxlength="254" autocomplete="email" placeholder="seu@email.com" required />
               <button class="icon-button" type="submit" aria-label="Cadastrar email">
                 <img class="icon" src="assets/icons/arrow-right.svg" alt="" aria-hidden="true" />
               </button>
@@ -257,7 +262,7 @@
     <footer class="site-footer">
       <div class="section-inner footer-layout">
         <p>Pai Fora da Caixa - paternidade consciente, presente e leve.</p>
-        <a href="https://www.youtube.com/@oficialpaiforadacaixa" target="_blank" rel="noreferrer">
+        <a href="https://www.youtube.com/@oficialpaiforadacaixa" target="_blank" rel="noopener noreferrer">
           youtube.com/@oficialpaiforadacaixa
         </a>
       </div>

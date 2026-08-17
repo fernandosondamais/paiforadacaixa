@@ -57,5 +57,6 @@ Se for publicar em cPanel/Apache: descompactar o `.zip` e enviar o conteudo para
 
 - Os formularios atuais sao demonstrativos: newsletter e ideias ficam salvas apenas no navegador do visitante.
 - Para capturar emails ou ideias de verdade, sera necessario conectar um backend, CRM, planilha, WordPress ou ferramenta de email marketing.
-- Os videos abrem via embed do YouTube, entao dependem do YouTube estar acessivel.
+- Os videos abrem via embed do YouTube (`youtube-nocookie.com`), entao dependem do YouTube estar acessivel.
+- O arquivo `.htaccess` reforca cabecalhos de seguranca em hospedagem Apache/cPanel. No Render Static Site ele nao e aplicado.
 - O arquivo `design-qa.md` nao e necessario para publicar; ele serve apenas como registro de qualidade da etapa de design.
