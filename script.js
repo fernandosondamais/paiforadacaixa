@@ -200,8 +200,26 @@ const menuToggle = document.querySelector("[data-menu-toggle]");
 const questionText = document.querySelector("[data-question-text]");
 const savedIdeas = document.querySelector("[data-saved-ideas]");
 
+function escapeHtml(value) {
+  return String(value)
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#39;");
+}
+
+function isYouTubeId(value) {
+  return /^[A-Za-z0-9_-]{11}$/.test(value);
+}
+
+function isSafeAssetPath(value) {
+  return /^assets\/[a-z0-9._/-]+$/i.test(value) && !value.includes("..");
+}
+
 function icon(name, className = "icon") {
-  return `<img class="${className}" src="assets/icons/${name}.svg" alt="" aria-hidden="true" />`;
+  const safeName = String(name).replace(/[^a-z0-9-]/gi, "");
+  return `<img class="${className}" src="assets/icons/${safeName}.svg" alt="" aria-hidden="true" />`;
 }
 
 function renderPosts(filter = "todos") {
@@ -210,11 +228,11 @@ function renderPosts(filter = "todos") {
   postGrid.innerHTML = selectedPosts
     .map(
       (post) => `
-        <article class="post-card" data-accent="${post.accent}">
-          <span class="post-tag">${post.tag}</span>
-          <h3>${post.title}</h3>
-          <p>${post.excerpt}</p>
-          <button class="button quiet" type="button" data-open-post="${post.id}">
+        <article class="post-card" data-accent="${escapeHtml(post.accent)}">
+          <span class="post-tag">${escapeHtml(post.tag)}</span>
+          <h3>${escapeHtml(post.title)}</h3>
+          <p>${escapeHtml(post.excerpt)}</p>
+          <button class="button quiet" type="button" data-open-post="${escapeHtml(post.id)}">
             ${icon("arrow-up-right")}
             Abrir texto
           </button>
@@ -228,24 +246,27 @@ function renderPosts(filter = "todos") {
 
 function renderVideos() {
   videoGrid.innerHTML = videos
-    .map(
-      (video) => `
+    .map((video) => {
+      const thumb = isSafeAssetPath(video.thumb) ? video.thumb : "assets/canal-pai-fora-da-caixa.jpg";
+      const videoId = isYouTubeId(video.id) ? video.id : "";
+
+      return `
         <article class="video-card">
           <div class="video-thumb">
-            <img src="${video.thumb}" alt="Thumbnail: ${video.title}" />
+            <img src="${escapeHtml(thumb)}" alt="Thumbnail: ${escapeHtml(video.title)}" />
             <span class="play-badge">${icon("play")} video</span>
           </div>
           <div class="video-body">
-            <span class="video-meta">${video.theme} - ${video.views}</span>
-            <h3>${video.title}</h3>
-            <button class="button quiet" type="button" data-open-video="${video.id}">
+            <span class="video-meta">${escapeHtml(video.theme)} - ${escapeHtml(video.views)}</span>
+            <h3>${escapeHtml(video.title)}</h3>
+            <button class="button quiet" type="button" data-open-video="${escapeHtml(videoId)}" ${videoId ? "" : "disabled"}>
               ${icon("play-circle")}
               Assistir aqui
             </button>
           </div>
         </article>
-      `
-    )
+      `;
+    })
     .join("");
 
   refreshIcons();
@@ -257,9 +278,9 @@ function openPost(postId) {
 
   modalContent.innerHTML = `
     <article class="modal-body">
-      <span class="post-tag">${post.tag}</span>
-      <h2>${post.title}</h2>
-      ${post.body.map((paragraph) => `<p>${paragraph}</p>`).join("")}
+      <span class="post-tag">${escapeHtml(post.tag)}</span>
+      <h2>${escapeHtml(post.title)}</h2>
+      ${post.body.map((paragraph) => `<p>${escapeHtml(paragraph)}</p>`).join("")}
     </article>
   `;
   postModal.showModal();
@@ -268,14 +289,18 @@ function openPost(postId) {
 }
 
 function openVideo(videoId) {
-  videoFrame.innerHTML = `
-    <iframe
-      src="https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0"
-      title="Video do canal Pai Fora da Caixa"
-      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-      allowfullscreen>
-    </iframe>
-  `;
+  const video = videos.find((item) => item.id === videoId);
+  if (!video || !isYouTubeId(video.id)) return;
+
+  const iframe = document.createElement("iframe");
+  iframe.src = `https://www.youtube-nocookie.com/embed/${video.id}?autoplay=1&rel=0`;
+  iframe.title = "Video do canal Pai Fora da Caixa";
+  iframe.setAttribute(
+    "allow",
+    "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+  );
+  iframe.allowFullscreen = true;
+  videoFrame.replaceChildren(iframe);
   videoModal.showModal();
   document.body.classList.add("modal-open");
 }
@@ -283,7 +308,7 @@ function openVideo(videoId) {
 function closeDialogs() {
   if (postModal.open) postModal.close();
   if (videoModal.open) videoModal.close();
-  videoFrame.innerHTML = "";
+  videoFrame.replaceChildren();
   document.body.classList.remove("modal-open");
 }
 
@@ -297,7 +322,12 @@ function updateHeaderState() {
 
 function readIdeas() {
   try {
-    return JSON.parse(localStorage.getItem("pfc-ideas") || "[]");
+    const parsed = JSON.parse(localStorage.getItem("pfc-ideas") || "[]");
+    if (!Array.isArray(parsed)) return [];
+    return parsed
+      .filter((idea) => typeof idea === "string")
+      .map((idea) => idea.slice(0, 500))
+      .slice(0, 4);
   } catch {
     return [];
   }
@@ -308,8 +338,13 @@ function writeIdeas(ideas) {
 }
 
 function renderIdeas() {
-  const ideas = readIdeas();
-  savedIdeas.innerHTML = ideas.map((idea) => `<p>${idea}</p>`).join("");
+  savedIdeas.replaceChildren(
+    ...readIdeas().map((idea) => {
+      const paragraph = document.createElement("p");
+      paragraph.textContent = idea;
+      return paragraph;
+    })
+  );
 }
 
 filterButtons.forEach((button) => {
@@ -366,7 +401,7 @@ document.querySelector("[data-idea-form]").addEventListener("submit", (event) =>
   event.preventDefault();
   const textarea = event.currentTarget.elements.topic;
   const status = document.querySelector("[data-form-status]");
-  const value = textarea.value.trim();
+  const value = textarea.value.trim().slice(0, 500);
 
   if (!value) {
     status.textContent = "Escreva uma ideia primeiro.";
@@ -384,7 +419,14 @@ document.querySelector("[data-newsletter-form]").addEventListener("submit", (eve
   event.preventDefault();
   const form = event.currentTarget;
   const status = document.querySelector("[data-newsletter-status]");
-  localStorage.setItem("pfc-newsletter", form.elements.email.value);
+  const email = form.elements.email.value.trim();
+
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 254) {
+    status.textContent = "Informe um email valido.";
+    return;
+  }
+
+  localStorage.setItem("pfc-newsletter", email);
   status.textContent = "Email anotado para o prototipo.";
   form.reset();
 });
