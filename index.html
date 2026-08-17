@@ -30,6 +30,7 @@
 
       <nav class="main-nav" data-nav aria-label="Navegacao principal">
         <a href="#manifesto">Manifesto</a>
+        <a href="#desafios">Desafios</a>
         <a href="#blog">Blog</a>
         <a href="#videos">Videos</a>
         <a href="#memorias">Memorias</a>
@@ -48,7 +49,11 @@
             mais presente, leve e intencional, transformando experiencias em memorias para Gustavo e Guilherme.
           </p>
           <div class="hero-actions" aria-label="Acoes principais">
-            <a class="button primary" href="#blog">
+            <a class="button primary" href="#desafios">
+              <img class="icon" src="assets/icons/shuffle.svg" alt="" aria-hidden="true" />
+              Sortear desafio
+            </a>
+            <a class="button secondary" href="#blog">
               <img class="icon" src="assets/icons/book-open.svg" alt="" aria-hidden="true" />
               Ler conversas
             </a>
@@ -63,7 +68,7 @@
               <dd>inscritos</dd>
             </div>
             <div>
-              <dt>12</dt>
+              <dt>13</dt>
               <dd>videos publicados</dd>
             </div>
             <div>
@@ -117,6 +122,42 @@
               Aqui, cada aventura vira uma pergunta. Cada tropeço vira repertorio. Cada video, texto e
               conversa pode ser uma carta para o futuro.
             </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="challenge-section" id="desafios" aria-labelledby="challenge-title">
+        <div class="section-inner challenge-layout">
+          <div>
+            <p class="section-kicker">Figital</p>
+            <h2 id="challenge-title">Roleta dos desafios Fora da Caixa</h2>
+            <p>
+              O site sorteia. A familia executa offline. Uma atividade rapida para sair do automatico
+              com o que voces ja tem em casa.
+            </p>
+            <div class="medal-shelf" data-medal-shelf aria-label="Medalhas conquistadas"></div>
+          </div>
+
+          <div class="challenge-board">
+            <div class="wheel-wrap" aria-hidden="true">
+              <span class="wheel-pointer"></span>
+              <div class="challenge-wheel" data-challenge-wheel></div>
+            </div>
+            <p class="challenge-kicker" data-challenge-kicker>Pronto para sair do automatico?</p>
+            <p class="challenge-text" data-challenge-text>
+              Clique para sortear um desafio para fazer com os filhos agora.
+            </p>
+            <p class="challenge-meta" data-challenge-meta></p>
+            <div class="form-row">
+              <button class="button primary" type="button" data-spin-challenge>
+                <img class="icon" src="assets/icons/shuffle.svg" alt="" aria-hidden="true" />
+                Sorteie uma aventura
+              </button>
+              <button class="button secondary" type="button" data-complete-challenge hidden>
+                Fizemos hoje
+              </button>
+            </div>
+            <p class="form-status" data-challenge-status aria-live="polite"></p>
           </div>
         </div>
       </section>

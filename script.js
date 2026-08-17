@@ -94,88 +94,201 @@ const posts = [
 
 const videos = [
   {
+    id: "spP0Fbs4-2s",
+    title: "Fim de semana insano na Raceville: kart, off-road e carros esportivos",
+    views: "8 visualizacoes",
+    theme: "Novo no canal"
+  },
+  {
     id: "qcJb1t0sa7E",
     title: "Porsche Cup em Interlagos: sim, nos fomos!",
-    thumb: "assets/video-porsche-cup.jpg",
-    views: "42 visualizacoes",
-    theme: "Novo no canal"
+    views: "48 visualizacoes",
+    theme: "Velocidade"
   },
   {
     id: "TL90GYVF__0",
     title: "Ele construiu o proprio aviao... e nos voamos! - Parte 2",
-    thumb: "assets/video-aviao-parte-2.jpg",
-    views: "3.626 visualizacoes",
+    views: "3.639 visualizacoes",
     theme: "Aventura em familia"
   },
   {
     id: "l6gzKtkjtJY",
     title: "Entrevista com Tatu da Skater Dater - Pump Track em Valinhos",
-    thumb: "assets/video-skate-valinhos.jpg",
     views: "1.059 visualizacoes",
     theme: "Esporte e cultura"
   },
   {
     id: "LYcyjB7KNc8",
     title: "Construiu o proprio aviao na mesa de jantar... - Parte 1",
-    thumb: "assets/video-aviao-parte-1.jpg",
     views: "2.757 visualizacoes",
     theme: "Historias inspiradoras"
   },
   {
     id: "u4kc8Tc1lxQ",
     title: "Um dia de luta - Campeonato Jiu-Jitsu Keisei Louveira",
-    thumb: "assets/video-jiu-jitsu.jpg",
-    views: "411 visualizacoes",
+    views: "413 visualizacoes",
     theme: "Disciplina"
   },
   {
     id: "LGnrMrJC6kY",
     title: "Graduacao no Muay Thai: educar e viver o exemplo",
-    thumb: "assets/video-muay-thai.jpg",
-    views: "461 visualizacoes",
+    views: "462 visualizacoes",
     theme: "Exemplo"
   },
   {
     id: "Ub6KteUYDWo",
     title: "Corrida Track Trekker Trek! Holambra-SP",
-    thumb: "assets/video-holambra.jpg",
     views: "3.724 visualizacoes",
     theme: "Passeios"
   },
   {
     id: "K64qyH3-M8E",
     title: "Por que coloquei meu filho na aula de robotica?",
-    thumb: "assets/video-robotica.jpg",
     views: "109 visualizacoes",
     theme: "Aprendizado"
   },
   {
     id: "UvjLn8kL2zE",
     title: "Dia de Airsoft com as criancas: foco e trabalho em equipe",
-    thumb: "assets/video-airsoft.jpg",
-    views: "550 visualizacoes",
+    views: "551 visualizacoes",
     theme: "Equipe"
   },
   {
     id: "lWRLFxFJc_c",
     title: "Jiu-Jitsu para criancas: disciplina, diversao e desenvolvimento",
-    thumb: "assets/video-jiu-jitsu-criancas.jpg",
     views: "3.822 visualizacoes",
     theme: "Disciplina infantil"
   },
   {
     id: "ba9qUlEt4Yo",
     title: "Formula Truck com meu filho: caminhoes, velocidade e conexao",
-    thumb: "assets/video-formula-truck.jpg",
-    views: "71 visualizacoes",
+    views: "72 visualizacoes",
     theme: "Conexao"
   },
   {
     id: "iLPWoNOCrgE",
     title: "Longe das telas, perto da natureza: Parque Della Vittoria",
-    thumb: "assets/video-natureza-della-vittoria.jpg",
-    views: "88 visualizacoes",
+    views: "91 visualizacoes",
     theme: "Natureza"
+  }
+];
+
+const medalLabels = {
+  curiosidade: "Medalha da Curiosidade",
+  coragem: "Medalha da Coragem",
+  criatividade: "Medalha da Criatividade",
+  equipe: "Medalha da Equipe",
+  presenca: "Medalha da Presenca"
+};
+
+const challenges = [
+  {
+    id: "cabana-segura",
+    medal: "criatividade",
+    time: "20 min",
+    text: "Construam a cabana mais segura do mundo usando apenas 3 cadeiras e 2 lencois."
+  },
+  {
+    id: "letra-m",
+    medal: "curiosidade",
+    time: "5 min",
+    text: "Voces tem 5 minutos para encontrar 3 objetos na casa que comecem com a letra M e inventar uma historia com eles."
+  },
+  {
+    id: "monstro-vendado",
+    medal: "equipe",
+    time: "10 min",
+    text: "Peguem papel e caneta: o filho desenha de olhos vendados enquanto o pai da as instrucoes de como desenhar um monstro."
+  },
+  {
+    id: "entrevista-sofa",
+    medal: "presenca",
+    time: "10 min",
+    text: "O filho entrevista o pai com 5 perguntas. Depois invertam: o pai so pode responder o que a crianca tambem responderia."
+  },
+  {
+    id: "mapa-tesouro",
+    medal: "curiosidade",
+    time: "15 min",
+    text: "Desenhem o mapa da casa ou do quintal e escondam um tesouro improvisado. Quem desenhou nao pode buscar."
+  },
+  {
+    id: "restaurante-sala",
+    medal: "criatividade",
+    time: "20 min",
+    text: "A sala vira restaurante: a crianca monta o cardapio e o pai e o garcom. Vale lanche simples, agua com gas de faz-de-conta e gorjeta em elogio."
+  },
+  {
+    id: "pista-almofadas",
+    medal: "coragem",
+    time: "12 min",
+    text: "Montem uma pista de obstaculos com almofadas, cadeiras e um cronometro. Cada um atravessa uma vez e depois inventa uma regra nova."
+  },
+  {
+    id: "sons-da-casa",
+    medal: "curiosidade",
+    time: "8 min",
+    text: "Um imita 4 sons da casa (torneira, porta, geladeira, chuveiro). O outro adivinha de olhos fechados."
+  },
+  {
+    id: "torre-livros",
+    medal: "equipe",
+    time: "10 min",
+    text: "Construam juntos a torre mais alta possivel com livros, caixas ou blocos. Se cair, cada um fala uma coisa que o outro fez bem na tentativa."
+  },
+  {
+    id: "menu-invertido",
+    medal: "presenca",
+    time: "15 min",
+    text: "A crianca escolhe um lanche e da as instrucoes. O pai executa so o que foi dito, sem completar sozinho."
+  },
+  {
+    id: "heroi-toalha",
+    medal: "criatividade",
+    time: "10 min",
+    text: "Cada um vira um super-heroi com uma toalha ou camiseta. A missao: salvar um brinquedo perdido em 3 cenas curtas."
+  },
+  {
+    id: "carta-curta",
+    medal: "presenca",
+    time: "12 min",
+    text: "Escrevam uma carta curta um para o outro: 'hoje eu gostei quando voce...'. Leiam em voz alta no final."
+  },
+  {
+    id: "estatua-musical",
+    medal: "equipe",
+    time: "8 min",
+    text: "Dancem e parem. Quem mexer conta uma memoria boa da familia. Depois o outro escolhe a proxima musica."
+  },
+  {
+    id: "ceu-de-papel",
+    medal: "curiosidade",
+    time: "10 min",
+    text: "Olhem 2 minutos para o ceu ou pela janela e desenhem o que viram, mesmo que esteja nublado. Comparem os dois desenhos."
+  },
+  {
+    id: "gratidao-relampago",
+    medal: "presenca",
+    time: "5 min",
+    text: "Cada um fala uma coisa que o outro fez bem hoje e uma coisa que quer tentar juntos amanha."
+  },
+  {
+    id: "missao-gestos",
+    medal: "equipe",
+    time: "8 min",
+    text: "Sem falar, um precisa pedir ao outro que monte um lanche ou pegue 3 objetos. So vale gesto. No fim, contem o que ficou dificil."
+  },
+  {
+    id: "monstro-sombra",
+    medal: "coragem",
+    time: "10 min",
+    text: "Apaguem uma luz e facam sombras na parede. Inventem o nome, o medo e a coragem do personagem que surgiu."
+  },
+  {
+    id: "foto-do-dia",
+    medal: "criatividade",
+    time: "6 min",
+    text: "Cada um desenha (ou encena) o momento favorito de hoje em 60 segundos. Depois expliquem por que aquele instante merecia ficar."
   }
 ];
 
@@ -199,6 +312,18 @@ const nav = document.querySelector("[data-nav]");
 const menuToggle = document.querySelector("[data-menu-toggle]");
 const questionText = document.querySelector("[data-question-text]");
 const savedIdeas = document.querySelector("[data-saved-ideas]");
+const challengeWheel = document.querySelector("[data-challenge-wheel]");
+const challengeText = document.querySelector("[data-challenge-text]");
+const challengeKicker = document.querySelector("[data-challenge-kicker]");
+const challengeMeta = document.querySelector("[data-challenge-meta]");
+const challengeStatus = document.querySelector("[data-challenge-status]");
+const medalShelf = document.querySelector("[data-medal-shelf]");
+const spinButton = document.querySelector("[data-spin-challenge]");
+const completeButton = document.querySelector("[data-complete-challenge]");
+
+let currentChallenge = null;
+let wheelRotation = 0;
+let isSpinning = false;
 
 function icon(name, className = "icon") {
   return `<img class="${className}" src="assets/icons/${name}.svg" alt="" aria-hidden="true" />`;
@@ -226,13 +351,21 @@ function renderPosts(filter = "todos") {
   refreshIcons();
 }
 
+function videoThumb(id, quality = "maxresdefault") {
+  return `https://i.ytimg.com/vi/${id}/${quality}.jpg`;
+}
+
 function renderVideos() {
   videoGrid.innerHTML = videos
     .map(
       (video) => `
         <article class="video-card">
           <div class="video-thumb">
-            <img src="${video.thumb}" alt="Thumbnail: ${video.title}" />
+            <img
+              src="${videoThumb(video.id)}"
+              alt="Capa do video: ${video.title}"
+              data-video-thumb="${video.id}"
+            />
             <span class="play-badge">${icon("play")} video</span>
           </div>
           <div class="video-body">
@@ -247,6 +380,23 @@ function renderVideos() {
       `
     )
     .join("");
+
+  videoGrid.querySelectorAll("[data-video-thumb]").forEach((img) => {
+    const useFallback = () => {
+      if (img.dataset.fallbackApplied) return;
+      img.dataset.fallbackApplied = "true";
+      img.src = videoThumb(img.dataset.videoThumb, "hqdefault");
+    };
+
+    img.addEventListener("error", useFallback, { once: true });
+    img.addEventListener(
+      "load",
+      () => {
+        if (img.naturalWidth <= 120) useFallback();
+      },
+      { once: true }
+    );
+  });
 
   refreshIcons();
 }
@@ -310,6 +460,86 @@ function writeIdeas(ideas) {
 function renderIdeas() {
   const ideas = readIdeas();
   savedIdeas.innerHTML = ideas.map((idea) => `<p>${idea}</p>`).join("");
+}
+
+function readMedals() {
+  try {
+    return JSON.parse(localStorage.getItem("pfc-medals") || "[]");
+  } catch {
+    return [];
+  }
+}
+
+function writeMedals(medals) {
+  localStorage.setItem("pfc-medals", JSON.stringify(medals.slice(0, 24)));
+}
+
+function renderMedals() {
+  const medals = readMedals();
+  const unique = [...new Set(medals.map((item) => item.medal))];
+
+  if (!unique.length) {
+    medalShelf.innerHTML = "<p>Ainda sem medalhas. Completem um desafio para comecar a colecao neste navegador.</p>";
+    return;
+  }
+
+  medalShelf.innerHTML = unique
+    .map(
+      (medal) => `
+        <span class="medal-chip" data-medal="${medal}">
+          ${icon("heart-handshake")}
+          ${medalLabels[medal]}
+        </span>
+      `
+    )
+    .join("");
+}
+
+function pickChallenge() {
+  const pool = challenges.filter((item) => item.id !== currentChallenge?.id);
+  return pool[Math.floor(Math.random() * pool.length)];
+}
+
+function showChallenge(challenge) {
+  currentChallenge = challenge;
+  challengeKicker.textContent = `${medalLabels[challenge.medal]} · ${challenge.time}`;
+  challengeText.textContent = challenge.text;
+  challengeMeta.textContent = "Faca agora, offline. Depois volte e registre: Fizemos hoje.";
+  completeButton.hidden = false;
+  challengeStatus.textContent = "";
+}
+
+function spinChallenge() {
+  if (isSpinning) return;
+
+  isSpinning = true;
+  spinButton.disabled = true;
+  completeButton.hidden = true;
+  challengeStatus.textContent = "Sorteando...";
+  wheelRotation += 1440 + Math.floor(Math.random() * 360);
+  challengeWheel.style.transform = `rotate(${wheelRotation}deg)`;
+
+  window.setTimeout(() => {
+    showChallenge(pickChallenge());
+    isSpinning = false;
+    spinButton.disabled = false;
+  }, 2400);
+}
+
+function completeChallenge() {
+  if (!currentChallenge) return;
+
+  const medals = readMedals();
+  const already = medals.some((item) => item.id === currentChallenge.id);
+
+  if (already) {
+    challengeStatus.textContent = "Esse desafio ja estava na colecao. Que tal sortear outro?";
+    return;
+  }
+
+  writeMedals([{ id: currentChallenge.id, medal: currentChallenge.medal, at: Date.now() }, ...medals]);
+  renderMedals();
+  challengeStatus.textContent = `${medalLabels[currentChallenge.medal]} conquistada neste navegador.`;
 }
 
 filterButtons.forEach((button) => {
@@ -389,8 +619,12 @@ document.querySelector("[data-newsletter-form]").addEventListener("submit", (eve
   form.reset();
 });
 
+spinButton.addEventListener("click", spinChallenge);
+completeButton.addEventListener("click", completeChallenge);
+
 renderPosts();
 renderVideos();
 renderIdeas();
+renderMedals();
 updateHeaderState();
 refreshIcons();
