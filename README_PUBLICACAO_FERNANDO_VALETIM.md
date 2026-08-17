@@ -10,23 +10,41 @@ Revisao de conteudo: 12/08/2026, com base no canal `@oficialpaiforadacaixa` e no
 
 Arquivos principais:
 
-- `index.html`: pagina principal.
+- `index.html`: pagina principal. Sem este arquivo o Render fica Live, mas responde 404.
 - `styles.css`: identidade visual e responsividade.
 - `script.js`: interacoes do blog, modais, menu mobile e formularios locais.
 - `assets/`: imagens, thumbnails do canal e biblioteca local de icones.
 - `.htaccess`: configuracao opcional para hospedagem Apache/cPanel.
 
+## Tipo de servico no Render
+
+Manter **Static Site**. Nao migrar para Web Service.
+
+Este projeto nao tem Node, PHP, Python nem banco de dados. Web Service so faria sentido se no futuro houver captura real de emails, login ou API.
+
+No painel do Render:
+
+- Tipo: Static Site
+- Branch: `main`
+- Build Command: deixar vazio
+- Publish Directory: `.` (raiz do repositorio)
+
 ## Como publicar
 
-1. Descompactar o arquivo `.zip`.
-2. Enviar todo o conteudo da pasta para a raiz do dominio, normalmente `public_html`, `www` ou pasta equivalente.
-3. Manter a pasta `assets` no mesmo nivel de `index.html`.
-4. Acessar o dominio e testar:
+1. Garantir na raiz do repositorio:
+   - `index.html`
+   - `styles.css`
+   - `script.js`
+   - pasta `assets` (com `assets/icons` e as imagens)
+2. Enviar o commit para o GitHub. O Render redeploya sozinho.
+3. Acessar `https://paiforadacaixa.onrender.com` e testar:
    - menu desktop e mobile;
    - filtros do blog;
    - abertura de posts;
    - abertura de videos;
    - responsividade em celular.
+
+Se for publicar em cPanel/Apache: descompactar o `.zip` e enviar o conteudo para `public_html` ou `www`, mantendo a pasta `assets` no mesmo nivel de `index.html`.
 
 ## Requisitos
 
